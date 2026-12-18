@@ -12,6 +12,14 @@ superuser: false #true
 # Role/position
 role: Assistant Professor
 
+# Research theme shown on the profile page (hidden if empty; a list is shown as bullet points)
+research_theme:
+  - Detailed theoretical and simulation analysis of physical phenomena involving magnetic reconnection in the core region of spherical tokamaks
+  - Theoretical and simulation studies of destabilization mechanisms of microscopic modes and saturation mechanisms of mode-driven turbulence in magnetically confined plasmas
+
+# Heading of the research theme box (defaults to "Research Theme")
+research_theme_label: Current Research Themes
+
 # Organizations/Affiliations
 organizations:
   - name: Notre Dame Seishin University
@@ -38,6 +46,7 @@ bio: My research interests ... .
 #       year: 2008
 
 # Social/Academic Networking
+# label: link name (shown next to the icon on the profile page, and on hover on the People card)
 # For available icons, see: https://docs.hugoblox.com/getting-started/page-builder/#icons
 #   For an email link, use "fas" icon pack, "envelope" icon, and a link in the
 #   form "mailto:your-email@example.com" or "#contact" for contact widget.
@@ -45,15 +54,19 @@ social:
   - icon: id-badge
     icon_pack: fas
     link: https://researchmap.jp/mitsu_yagyu
+    label: researchmap
   - icon: google-scholar
     icon_pack: ai
     link: https://scholar.google.co.jp/citations?user=jclmeusAAAAJ&hl=ja
+    label: Google Scholar
   - icon: researchgate
     icon_pack: ai
     link: https://www.researchgate.net/profile/Mitsuyoshi-Yagyu
+    label: ResearchGate
   - icon: orcid
     icon_pack: ai
     link: https://orcid.org/0000-0002-8290-3347
+    label: ORCID
 #   - icon: envelope
 #     icon_pack: fas
 #     link: 'mailto:test@example.org'

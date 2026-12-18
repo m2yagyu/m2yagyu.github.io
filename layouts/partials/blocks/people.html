@@ -1,0 +1,78 @@
+{{/* Hugo Blox の people ブロックを上書きし、メンバーをカード型グリッドで表示する。
+     元テンプレート: blox-bootstrap/v5 layouts/partials/blocks/people.html
+
+     各メンバーのプロフィール（content/<lang>/authors/<name>/_index.md）で使う項目:
+       role            … 役職。バッジで表示
+       social          … リンクアイコン（design.show_social: true のとき表示）
+     顔写真は同じフォルダに avatar.jpg / avatar.png を置くと表示され、
+     なければ姓の 1 文字目を丸アイコンで表示する。
+     研究テーマ（research_theme）はカードには出さず、リンク先のプロフィールページに表示する。 */}}
+
+{{ $page := .wcPage }}
+{{ $block := .wcBlock }}
+{{ $show_social := $block.design.show_social | default false }}
+{{ $show_role := $block.design.show_role | default true }}
+
+<div class="row people-widget">
+  {{ with $block.content.title }}
+    <div class="section-heading col-12">
+      <h1 class="mb-0">{{ . | markdownify | emojify }}</h1>
+      {{ with $block.content.subtitle }}<p class="mt-1">{{ . | markdownify | emojify }}</p>{{ end }}
+    </div>
+  {{ end }}
+
+  {{ with $block.content.text }}
+    <div class="col-12 people-intro">
+      {{ . | emojify | $page.RenderString }}
+    </div>
+  {{ end }}
+
+  {{ $sort_by := $block.content.sort_by | default "Params.last_name" }}
+  {{ $sort_by = partial "blox-core/functions/get_sort_by_parameter" $sort_by }}
+  {{ $sort_order := cond ($block.content.sort_ascending | default true) "asc" "desc" }}
+
+  {{ range $block.content.user_groups }}
+    {{ $query := where (where site.Pages "Section" "authors") ".Params.user_groups" "intersect" (slice .) }}
+    {{ $query = sort $query $sort_by $sort_order }}
+
+    {{ if $query }}
+      <div class="col-12 people-group">
+        {{ if gt (len $block.content.user_groups) 1 }}
+          <h2 class="people-group-title">{{ . | markdownify }}</h2>
+        {{ end }}
+
+        <div class="people-grid">
+          {{ range $query }}
+            {{ $link := .RelPermalink }}
+
+            {{ $avatar := (.Resources.ByType "image").GetMatch "*avatar*" }}
+            {{ $initial := substr (.Params.last_name | default .Title) 0 1 }}
+
+            <div class="people-card">
+              {{ with $link }}<a href="{{ . }}" class="people-avatar-link" tabindex="-1">{{ end }}
+              {{ if $avatar }}
+                {{ $img := $avatar.Fill "240x240 Center" }}
+                <img class="people-avatar" src="{{ $img.RelPermalink }}" width="120" height="120" loading="lazy" alt="{{ .Title }}">
+              {{ else }}
+                <span class="people-avatar people-avatar-initial" aria-hidden="true">{{ $initial }}</span>
+              {{ end }}
+              {{ if $link }}</a>{{ end }}
+
+              <h3 class="people-name">
+                {{ with $link }}<a href="{{ . }}">{{ end }}{{ .Title }}{{ if $link }}</a>{{ end }}
+              </h3>
+
+              {{ if and $show_role .Params.role }}
+                <span class="people-role">{{ .Params.role | markdownify | emojify }}</span>
+              {{ end }}
+
+              {{ if and $show_social .Params.social }}
+                <div class="people-social">{{ partial "cslab_social_links" (dict "page" . "labeled" false) }}</div>
+              {{ end }}
+            </div>
+          {{ end }}
+        </div>
+      </div>
+    {{ end }}
+  {{ end }}
+</div>

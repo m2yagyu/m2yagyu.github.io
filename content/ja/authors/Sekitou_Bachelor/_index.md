@@ -8,6 +8,8 @@ last_name_kana: せきとう
 # Is this the primary user of the site?
 superuser: false
 role: B3
+# 研究テーマ（プロフィールページに表示．空なら非表示）
+research_theme: 'セル・オートマトンによる避難シミュレーションを用いたフロアフィールド特性の詳細な解析'
 organizations:
   - name: ノートルダム清心女子大学
     url: ''

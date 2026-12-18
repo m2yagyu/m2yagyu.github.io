@@ -15,6 +15,14 @@ superuser: false #true
 # Role/position
 role: 助教
 
+# 研究テーマ（プロフィールページに表示．空なら非表示．複数あるときはリストで書くと箇条書きになる）
+research_theme:
+  - 球状トカマクのコア領域における磁気リコネクションを伴う物理現象の詳細な理論・シミュレーション解析
+  - 磁場閉じ込めプラズマにおける微視的モードの不安定化機構とモード乱流飽和機構の理論・シミュレーション研究
+
+# 研究テーマ欄の見出し（省略すると「研究テーマ」）
+research_theme_label: 現在の研究テーマ
+
 # Organizations/Affiliations
 organizations:
   - name: ノートルダム清心女子大学
@@ -33,6 +41,7 @@ organizations:
 
 
 # Social/Academic Networking
+# label: リンク名（プロフィールページではアイコンの横に表示，カードではマウスを乗せると表示）
 # For available icons, see: https://docs.hugoblox.com/getting-started/page-builder/#icons
 #   For an email link, use "fas" icon pack, "envelope" icon, and a link in the
 #   form "mailto:your-email@example.com" or "#contact" for contact widget.
@@ -40,15 +49,19 @@ social:
   - icon: id-badge
     icon_pack: fas
     link: https://researchmap.jp/mitsu_yagyu
+    label: researchmap
   - icon: google-scholar
     icon_pack: ai
     link: https://scholar.google.co.jp/citations?user=jclmeusAAAAJ&hl=ja
+    label: Google Scholar
   - icon: researchgate
     icon_pack: ai
     link: https://www.researchgate.net/profile/Mitsuyoshi-Yagyu
+    label: ResearchGate
   - icon: orcid
     icon_pack: ai
     link: https://orcid.org/0000-0002-8290-3347
+    label: ORCID
 #   - icon: envelope
 #     icon_pack: fas
 #     link: 'mailto:test@example.org'

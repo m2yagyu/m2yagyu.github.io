@@ -164,99 +164,230 @@ html[lang^="en"] .lecture_section ul {
   margin-top: 0;
 }
 
-/* ===== Group headings (force left alignment) ===== */
-/* ===== Force ALL text in people widget to left ===== */
-.wg-people * {
-  text-align: left !important;
-}
-/* ===== Force left alignment for group headings ===== */
-.wg-people .section-heading.text-center {
-  text-align: left !important;
-}
+/* =========================================================
+   メンバー（people ブロック）のカード型グリッド
+   テンプレートは layouts/partials/blocks/people.html。
+   色はトップページの導線カードと同じ
+   #3f5cc0 → #8a6bd8 のグラデーションに揃える。
+   ========================================================= */
 
-.wg-people .section-heading.text-center * {
-  text-align: left !important;
-}
-.wg-people .text-center {
-  text-align: left !important;
-}
-
-
-/* ===== Force vertical layout ===== */
-.wg-people .row {
-  display: flex !important;
-  flex-direction: column !important;
-}
-
-.wg-people [class*="col-"] {
-  max-width: 100% !important;
-  flex: 0 0 100% !important;
-}
-
-/* ===== Name and role inline ===== */
-.wg-people .portrait-title {
-  text-align: left !important;
-}
-
-.wg-people .portrait-title h2,
-.wg-people .portrait-title h3 {
-  display: inline;
-}
-
-.wg-people .portrait-title h2 {
-  font-size: 1rem;
-}
-
-.wg-people .portrait-title h3 {
-  margin-left: 0.5em;
-  font-size: 0.85rem;
-  color: #666;
-}
-
-/* Add parentheses around role */
-.wg-people .portrait-title h3::before {
-  content: "(";
-}
-
-.wg-people .portrait-title h3::after {
-  content: ")";
-}
-
-/* Align items to the top (fix minor misalignment) */
-.wg-people .media {
-  align-items: flex-start !important;
-}
-
-/* Heading spacing */
 .wg-people .section-heading {
   margin-bottom: 1.2rem !important;
 }
 
-/* Member spacing */
-.wg-people [class*="col-"] {
-  margin-bottom: 0.9rem;
+.people-intro {
+  margin-bottom: 1rem;
 }
 
-.wg-people h2.mb-4 {
-  margin-bottom: 0.2rem !important;
+.people-group {
+  margin-bottom: 2rem;
 }
 
-.wg-people .portrait-title {
-  white-space: nowrap;
+.people-group-title {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0 0 1rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #2a3f9e;
 }
 
-.wg-people .portrait-title a {
-  pointer-events: none;
-  text-decoration: none;
-  color: #1d50a2;
-  font-weight: normal;
-  text-decoration: none;
+// 見出しの右に細い線を伸ばす
+.people-group-title::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #e3e5ef;
 }
 
-.wg-people .portrait-title a[href*="mitsuyoshi-yagyu"], 
-.wg-people .portrait-title a[href*="%E6%9F%B3%E7%94%9F"] {
-    pointer-events: auto;
-    font-weight: bold;
+.people-grid {
+  display: grid;
+  // カードは幅を固定し、画面いっぱいに引き伸ばさない
+  grid-template-columns: repeat(auto-fill, 200px);
+  gap: 1rem;
+}
+
+.people-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1.1rem 0.8rem 1rem;
+  background: #ffffff;
+  border: 1px solid #e3e5ef;
+  border-radius: 12px;
+  text-align: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.people-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(63, 92, 176, 0.3);
+  box-shadow: 0 8px 16px rgba(63, 92, 176, 0.16);
+}
+
+.people-avatar {
+  display: block;
+  width: 80px;
+  height: 80px;
+  margin-bottom: 0.7rem;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+// 写真がないメンバーは姓の 1 文字目を表示する
+.people-avatar-initial {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #3f5cc0, #8a6bd8);
+  color: #ffffff;
+  font-family: 'M PLUS Rounded 1c', 'Hiragino Maru Gothic ProN', 'Hiragino Maru Gothic Pro', sans-serif;
+  font-size: 1.9rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.people-name {
+  margin: 0 0 0.45rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.people-name a {
+  color: #2a3f9e;
+}
+
+.people-role {
+  display: inline-block;
+  padding: 0.1rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(63, 92, 176, 0.1);
+  color: #3f5cc0;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.cslab-social {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+// メンバーページのカード：アイコンのみ
+.cslab-social-icons {
+  display: flex;
+  justify-content: center;
+  gap: 0.8rem;
+  margin-top: 0.8rem;
+}
+
+.cslab-social-icons a {
+  color: #8a8fa8;
+  font-size: 1.1rem;
+  transition: color 0.2s ease;
+}
+
+.cslab-social-icons a:hover {
+  color: #3f5cc0;
+}
+
+// プロフィールページ：アイコン＋リンク名を縦に並べる
+.cslab-social-labeled {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-top: 1rem;
+  text-align: left;
+}
+
+.cslab-social-labeled a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #2a3f9e;
+  font-size: 0.8rem; // 所属（.portrait-title h3 a span）と同じ大きさ
+}
+
+.cslab-social-labeled i {
+  color: #3f5cc0;
+  font-size: 0.95rem;
+}
+
+// プロフィールページ（layouts/partials/blocks/v1/about.html）
+// 顔写真がないときの頭文字アイコン。カードと同じ配色
+.profile-avatar-initial {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 150px;
+  height: 150px;
+  margin: 0 auto 1rem;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #3f5cc0, #8a6bd8);
+  color: #ffffff;
+  font-family: 'M PLUS Rounded 1c', 'Hiragino Maru Gothic ProN', 'Hiragino Maru Gothic Pro', sans-serif;
+  font-size: 3.4rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.profile-theme {
+  margin-bottom: 1.5rem;
+  padding: 1rem 1.2rem;
+  background: #ffffff;
+  border: 1px solid #e3e5ef;
+  border-left: 4px solid #3f5cc0;
+  border-radius: 8px;
+}
+
+.profile-theme .section-subheading {
+  margin: 0 0 0.3rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #3f5cc0;
+}
+
+.profile-theme p,
+.profile-theme li {
+  margin: 0;
+  font-size: 0.8rem; // 本文（.article-style p）と同じ大きさ
+  line-height: 1.7;
+  color: #333333;
+}
+
+.profile-theme ul {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.profile-theme li + li {
+  margin-top: 0.4rem;
+}
+
+// スマートフォンでは 2 列に詰め、アイコンと余白を小さくする
+@media (max-width: 575.98px) {
+  .people-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.8rem;
+  }
+
+  .people-card {
+    padding: 1rem 0.6rem;
+  }
+
+  .people-avatar {
+    width: 72px;
+    height: 72px;
+  }
+
+  .people-avatar-initial {
+    font-size: 1.7rem;
+  }
+
+  .people-name {
+    font-size: 0.95rem;
+  }
 }
 /* Kill the "Latest" widget for sure */
 
