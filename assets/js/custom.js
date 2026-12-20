@@ -111,8 +111,14 @@
    テーマの medium-zoom はタイルの切り抜き枠の比率のまま拡大するため、
    縦横比が崩れる。ギャラリー内の写真だけクリックを横取りし、
    元の比率のまま画面いっぱいに表示する。
+   - ピンチ（2 本指）で拡大縮小、拡大中は 1 本指で移動
+   - ダブルタップ（PC はダブルクリック）で 2.5 倍 ⇔ 等倍
+   - PC はマウスホイールでも拡大縮小
+   - 写真の外側か × で閉じる。PC は Esc でも閉じる
    ========================================================= */
 (function () {
+  var MAX_SCALE = 5;
+
   // srcset のうち一番大きい画像の URL を返す
   function largestSrc(img) {
     var best = img.currentSrc || img.src;
@@ -127,24 +133,146 @@
     return best;
   }
 
-  function open(img) {
+  function open(thumb) {
     var overlay = document.createElement("div");
     overlay.className = "notes-lightbox";
-    var big = document.createElement("img");
-    big.src = largestSrc(img);
-    big.alt = img.alt || "";
-    overlay.appendChild(big);
+    var closeBtn = document.createElement("button");
+    closeBtn.type = "button";
+    closeBtn.className = "notes-lightbox-close";
+    closeBtn.setAttribute("aria-label", "閉じる");
+    closeBtn.textContent = "×";
+    var img = document.createElement("img");
+    img.alt = thumb.alt || "";
+    img.draggable = false;
+    overlay.appendChild(img);
+    overlay.appendChild(closeBtn);
+
+    // 画面に収まる大きさを、写真の縦横比から計算して px で与える。
+    // （% 指定の max-width / max-height は iOS Safari で比率が崩れることがあるため）
+    function fit() {
+      var w = img.naturalWidth || thumb.naturalWidth;
+      var h = img.naturalHeight || thumb.naturalHeight;
+      if (!w || !h) return;
+      var vw = window.innerWidth - 24;
+      var vh = window.innerHeight - 24;
+      var r = Math.min(vw / w, vh / h);
+      img.style.width = Math.round(w * r) + "px";
+      img.style.height = Math.round(h * r) + "px";
+    }
+    img.addEventListener("load", fit);
+    img.src = largestSrc(thumb);
+    fit();
+
+    var scale = 1, tx = 0, ty = 0;
+    function apply() {
+      img.style.transform = "translate(" + tx + "px," + ty + "px) scale(" + scale + ")";
+    }
+    function clampPan() {
+      var maxX = (img.offsetWidth * (scale - 1)) / 2;
+      var maxY = (img.offsetHeight * (scale - 1)) / 2;
+      tx = Math.max(-maxX, Math.min(maxX, tx));
+      ty = Math.max(-maxY, Math.min(maxY, ty));
+    }
+    // 画面上の点 (cx, cy) を中心に倍率を newScale にする
+    function zoomAt(newScale, cx, cy) {
+      newScale = Math.max(1, Math.min(MAX_SCALE, newScale));
+      var rect = img.getBoundingClientRect();
+      var ox = cx - (rect.left + rect.width / 2);
+      var oy = cy - (rect.top + rect.height / 2);
+      var k = newScale / scale;
+      tx -= ox * (k - 1);
+      ty -= oy * (k - 1);
+      scale = newScale;
+      if (scale === 1) { tx = 0; ty = 0; }
+      clampPan();
+      apply();
+    }
+
+    // ポインタ（指・マウス）の追跡
+    var pointers = {};
+    var startDist = 0, startScale = 1, lastMid = null, lastPan = null;
+    var lastTap = 0;
+    function ptList() {
+      return Object.keys(pointers).map(function (k) { return pointers[k]; });
+    }
+    img.addEventListener("pointerdown", function (e) {
+      img.setPointerCapture(e.pointerId);
+      pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
+      var p = ptList();
+      if (p.length === 2) {
+        startDist = Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y);
+        startScale = scale;
+        lastMid = { x: (p[0].x + p[1].x) / 2, y: (p[0].y + p[1].y) / 2 };
+      } else if (p.length === 1) {
+        lastPan = { x: e.clientX, y: e.clientY };
+        var now = Date.now();
+        if (now - lastTap < 300) {
+          zoomAt(scale > 1 ? 1 : 2.5, e.clientX, e.clientY);
+          lastTap = 0;
+        } else {
+          lastTap = now;
+        }
+      }
+    });
+    img.addEventListener("pointermove", function (e) {
+      if (!pointers[e.pointerId]) return;
+      pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
+      var p = ptList();
+      if (p.length === 2 && startDist) {
+        var mid = { x: (p[0].x + p[1].x) / 2, y: (p[0].y + p[1].y) / 2 };
+        var dist = Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y);
+        tx += mid.x - lastMid.x;
+        ty += mid.y - lastMid.y;
+        lastMid = mid;
+        zoomAt(startScale * (dist / startDist), mid.x, mid.y);
+      } else if (p.length === 1 && scale > 1 && lastPan) {
+        tx += e.clientX - lastPan.x;
+        ty += e.clientY - lastPan.y;
+        lastPan = { x: e.clientX, y: e.clientY };
+        clampPan();
+        apply();
+      }
+    });
+    function up(e) {
+      delete pointers[e.pointerId];
+      var p = ptList();
+      startDist = 0;
+      lastPan = p.length === 1 ? { x: p[0].x, y: p[0].y } : null;
+      if (scale < 1.05) { scale = 1; tx = 0; ty = 0; apply(); }
+    }
+    img.addEventListener("pointerup", up);
+    img.addEventListener("pointercancel", up);
+
+    overlay.addEventListener(
+      "wheel",
+      function (e) {
+        e.preventDefault();
+        zoomAt(scale * Math.exp(-e.deltaY * 0.002), e.clientX, e.clientY);
+      },
+      { passive: false }
+    );
 
     function close() {
       overlay.remove();
       document.removeEventListener("keydown", onKey);
+      window.removeEventListener("resize", onResize);
       document.body.style.overflow = "";
     }
     function onKey(e) {
       if (e.key === "Escape") close();
     }
-    overlay.addEventListener("click", close);
+    function onResize() {
+      scale = 1; tx = 0; ty = 0;
+      apply();
+      fit();
+    }
+    // 写真の外側（暗い部分）のタップで閉じる
+    overlay.addEventListener("click", function (e) {
+      if (e.target === overlay) close();
+    });
+    closeBtn.addEventListener("click", close);
     document.addEventListener("keydown", onKey);
+    window.addEventListener("resize", onResize);
     document.body.style.overflow = "hidden";
     document.body.appendChild(overlay);
   }

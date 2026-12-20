@@ -1004,22 +1004,44 @@ a.summary-link {
   cursor: zoom-in;
 }
 
-// 拡大表示（assets/js/custom.js）。写真は元の縦横比のまま画面に収める
+// 拡大表示（assets/js/custom.js）。写真の大きさは JS が縦横比から px で決める
 .notes-lightbox {
   position: fixed;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   z-index: 2000;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 1rem;
-  background: rgba(0, 0, 0, 0.88);
-  cursor: zoom-out;
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.92);
+  touch-action: none; // ピンチやスクロールをブラウザに渡さず JS で処理する
 }
 
 .notes-lightbox img {
-  max-width: 100%;
-  max-height: 100%;
-  object-fit: contain;
+  flex: none;
+  max-width: none;
+  max-height: none;
   border-radius: 4px;
+  transform-origin: center center;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.notes-lightbox-close {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.75rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  font-size: 1.8rem;
+  line-height: 1;
+  cursor: pointer;
 }
