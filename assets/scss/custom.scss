@@ -956,3 +956,46 @@ a.summary-link {
   background-color: #eee;
   color: #333;
 }
+
+
+/* =========================================================
+   雑記帳の写真ギャラリー
+   記事本文で <div class="notes-gallery"> ... </div> に
+   figure ショートコードを並べると、3 列（スマホでは 2 列）のタイル状に表示する。
+   ========================================================= */
+
+.notes-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.8rem;
+  margin: 1.5rem 0;
+}
+
+.notes-gallery figure {
+  margin: 0 !important; // テーマの figure の下余白を打ち消す
+}
+
+.notes-gallery img {
+  display: block;
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.notes-gallery figcaption {
+  margin: 0.35rem 0 0 !important;
+  font-size: 0.75rem;
+  color: #666666;
+  text-align: center;
+}
+
+@media (max-width: 575.98px) {
+  .notes-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .notes-gallery img {
+    height: 150px;
+  }
+}

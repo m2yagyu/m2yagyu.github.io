@@ -2,11 +2,11 @@ main:
   - name: Home
     url: /en/
     weight: 10
-  - name: Member
-    url: people
-    weight: 20
   - name: Research
     url: research
+    weight: 20
+  - name: Member
+    url: people
     weight: 30
   - name: Lecture
     url: lecture
@@ -14,6 +14,9 @@ main:
   - name: Contact
     url: contact
     weight: 40
+  - name: Notes
+    url: notes
+    weight: 42
   - name: Internal
     url: internal
     weight: 45
