@@ -9,7 +9,7 @@ last_name_kana: なかはら
 superuser: false
 role: B3
 # 研究テーマ（プロフィールページに表示．空なら非表示）
-research_theme: 'FDSを用いた火災における煙の輸送機構と視認性低下の関係'
+research_theme: 'FDSによる火災時における煙の輸送シミュレーション'
 organizations:
   - name: ノートルダム清心女子大学
     url: ''

@@ -6,7 +6,7 @@ last_name: Nakahara
 superuser: false
 role: B3
 # Research theme shown on the profile page (hidden if empty)
-research_theme: 'Relationship between smoke transport and visibility reduction in fires using FDS'
+research_theme: 'Simulation of smoke transport in fires using FDS'
 organizations:
   - name: Notre Dame Seishin University
     url: ''

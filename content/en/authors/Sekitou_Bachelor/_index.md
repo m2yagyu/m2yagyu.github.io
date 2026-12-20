@@ -6,7 +6,7 @@ last_name: Sekitou
 superuser: false
 role: B3
 # Research theme shown on the profile page (hidden if empty)
-research_theme: 'Detailed analysis of floor field properties in cellular automaton evacuation simulations'
+research_theme: 'Cellular automaton evacuation simulation implementing static and dynamic floor field models'
 organizations:
   - name: Notre Dame Seishin University
     url: ''
