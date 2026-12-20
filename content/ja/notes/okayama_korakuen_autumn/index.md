@@ -1,7 +1,6 @@
 ---
 title: 岡山後楽園「秋の幻想庭園」
 date: 2026-11-28
-summary: 岡山後楽園のライトアップ「秋の幻想庭園」に行ってきました．
 authors: []
 reading_time: false
 share: false

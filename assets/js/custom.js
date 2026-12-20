@@ -105,3 +105,60 @@
     });
   });
 })();
+
+/* =========================================================
+   雑記帳の写真ギャラリー（.notes-gallery）用の拡大表示
+   テーマの medium-zoom はタイルの切り抜き枠の比率のまま拡大するため、
+   縦横比が崩れる。ギャラリー内の写真だけクリックを横取りし、
+   元の比率のまま画面いっぱいに表示する。
+   ========================================================= */
+(function () {
+  // srcset のうち一番大きい画像の URL を返す
+  function largestSrc(img) {
+    var best = img.currentSrc || img.src;
+    var bestW = 0;
+    (img.getAttribute("srcset") || "").split(",").forEach(function (part) {
+      var m = part.trim().match(/^(\S+)\s+(\d+)w$/);
+      if (m && +m[2] > bestW) {
+        bestW = +m[2];
+        best = m[1];
+      }
+    });
+    return best;
+  }
+
+  function open(img) {
+    var overlay = document.createElement("div");
+    overlay.className = "notes-lightbox";
+    var big = document.createElement("img");
+    big.src = largestSrc(img);
+    big.alt = img.alt || "";
+    overlay.appendChild(big);
+
+    function close() {
+      overlay.remove();
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = "";
+    }
+    function onKey(e) {
+      if (e.key === "Escape") close();
+    }
+    overlay.addEventListener("click", close);
+    document.addEventListener("keydown", onKey);
+    document.body.style.overflow = "hidden";
+    document.body.appendChild(overlay);
+  }
+
+  // キャプチャ段階で受け取り、medium-zoom に届く前に止める
+  document.addEventListener(
+    "click",
+    function (e) {
+      var img = e.target.closest && e.target.closest(".notes-gallery img");
+      if (!img) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      open(img);
+    },
+    true
+  );
+})();
